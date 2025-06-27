@@ -1,27 +1,6 @@
 You can use the following Terraform configuration:
 
-<details>
-<summary>acm.tf</summary>
-
-```hcl
-resource "aws_acm_certificate" "main" {
-  domain_name = var.domain
-  lifecycle {
-    create_before_destroy = true
-  }
-  subject_alternative_names = [
-    "*.${var.domain}"
-  ]
-  validation_method = "DNS"
-}
-
-resource "aws_acm_certificate_validation" "main" {
-  certificate_arn = aws_acm_certificate.main.arn
-  validation_record_fqdns = [aws_route53_record.cert.fqdn]
-}
-```
-</details>
-
+## Cloudfront
 <details>
 <summary>cloudfront.tf</summary>
 
@@ -157,6 +136,7 @@ async function handler(event) {
 ```
 </details>
 
+## S3
 <details>
 <summary>s3.tf</summary>
 
@@ -251,6 +231,7 @@ resource "aws_s3_bucket_public_access_block" "www_redirect" {
 ```
 </details>
 
+## Route53
 <details>
 <summary>route53.tf</summary>
 
@@ -292,6 +273,30 @@ resource "aws_route53_record" "cert" {
 ```
 </details>
 
+## ACM
+<details>
+<summary>acm.tf</summary>
+
+```hcl
+resource "aws_acm_certificate" "main" {
+  domain_name = var.domain
+  lifecycle {
+    create_before_destroy = true
+  }
+  subject_alternative_names = [
+    "*.${var.domain}"
+  ]
+  validation_method = "DNS"
+}
+
+resource "aws_acm_certificate_validation" "main" {
+  certificate_arn = aws_acm_certificate.main.arn
+  validation_record_fqdns = [aws_route53_record.cert.fqdn]
+}
+```
+</details>
+
+## Variables
 <details>
 <summary>variable.tf</summary>
 
@@ -325,12 +330,13 @@ output "route53_nameservers" {
 ```
 </details>
 
+## Provider
 <details>
 <summary>provider.tf</summary>
 
 ```hcl
 provider "aws" {
-    profile = "finnbear"
+    profile = "example"
     region = var.region
 }
 
